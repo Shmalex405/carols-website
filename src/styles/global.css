@@ -34,6 +34,9 @@
   /* Warm gold highlight */
   --color-gold: #c7a568;
 
+  /* Muted terracotta — seasonal (Thanksgiving) decorations only */
+  --color-harvest: #c27a4f;
+
   /* Radii */
   --radius-xl: 1.25rem;
   --radius-2xl: 1.75rem;
@@ -103,8 +106,8 @@
   }
 }
 
-/* Seasonal content (data-awareness) hides itself once its month ends — see BaseLayout. */
-html[data-awareness-over] [data-awareness] {
+/* Seasonal content (data-seasonal) hides itself once its end date passes — see BaseLayout. */
+html[data-seasonal-over] [data-seasonal] {
   display: none !important;
 }
 

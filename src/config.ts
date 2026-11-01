@@ -65,17 +65,16 @@ export const booking = {
 } as const;
 
 /**
- * BREAST CANCER AWARENESS MONTH — seasonal ribbon bar (every page), a homepage
- * feature, and a giveaway note on the Book page.
+ * SEASONAL CONTENT — currently THANKSGIVING: a banner on every page, a homepage
+ * feature, a note on the Book page, and harvest touches (a leaf by the logo,
+ * pumpkins on the footer).
  * It hides itself automatically once `endsOn` arrives — no redeploy needed.
- * Set `enabled: false` to switch it off early; next October, just bump `endsOn`.
+ * Set `enabled: false` to switch it off early.
  */
-export const awareness = {
+export const seasonal = {
   enabled: true,
-  // First day the October content should NOT show (midnight, visitor's time).
-  endsOn: '2026-11-01',
-  // Jen's free gifts for October appointments. Shown as "…, and more".
-  giveaway: ['pink-ribbon pins', 'awareness socks', 'gift bags'],
+  // First day the Thanksgiving content should NOT show (midnight, visitor's time).
+  endsOn: '2026-12-01',
 } as const;
 
 /**

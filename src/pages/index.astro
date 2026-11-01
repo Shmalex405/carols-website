@@ -1,13 +1,12 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Button from '../components/Button.astro';
-import RibbonIcon from '../components/RibbonIcon.astro';
-import PinkPumpkin from '../components/PinkPumpkin.astro';
+import Pumpkin from '../components/Pumpkin.astro';
 import AutumnLeaf from '../components/AutumnLeaf.astro';
-import { people, contact, awareness } from '../config';
+import { people, contact } from '../config';
 import { categories } from '../data/products';
 import { withBase } from '../lib/base';
-import { awarenessActive } from '../lib/awareness';
+import { seasonalActive } from '../lib/seasonal';
 
 const pillars = [
   {
@@ -94,70 +93,75 @@ const steps = [
     </div>
   </section>
 
-  <!-- ──────────── Breast Cancer Awareness Month (October only) ──────────── -->
-  {awarenessActive && (
-    <section data-awareness aria-labelledby="awareness-heading" class="mx-auto max-w-6xl px-6 pt-16">
+  <!-- ──────────── Thanksgiving (November) ──────────── -->
+  {seasonalActive && (
+    <section data-seasonal aria-labelledby="thanksgiving-heading" class="mx-auto max-w-6xl px-6 pt-16">
       <div class="relative">
-      <div class="grid overflow-hidden rounded-[2rem] bg-ivory shadow-sm ring-1 ring-blush-deep/50 lg:grid-cols-[5fr_7fr]">
-        <div class="aspect-[4/3] lg:aspect-auto">
-          <img
-            src={withBase('/images/community.webp')}
-            width="1400"
-            height="1867"
-            loading="lazy"
-            alt="Jen with a group of breast cancer survivors at an October pumpkin patch, all wearing pink"
-            class="h-full w-full object-cover object-[center_40%]"
-          />
-        </div>
-        <div class="relative p-8 pb-14 sm:p-12 sm:pb-16">
+        <div class="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-ivory via-ivory to-blush/80 p-8 pb-16 shadow-sm ring-1 ring-blush-deep/50 sm:p-12 sm:pb-20">
           <!-- a few falling leaves -->
-          <div aria-hidden="true" class="pointer-events-none absolute right-6 top-6 hidden sm:block">
+          <div aria-hidden="true" class="pointer-events-none absolute right-8 top-6 hidden h-24 w-32 sm:block">
             <AutumnLeaf class="absolute right-0 top-0 h-12 w-12 rotate-[18deg] text-gold/70" />
-            <AutumnLeaf class="absolute right-16 top-8 h-9 w-9 -rotate-[24deg] text-brand-soft" />
-            <AutumnLeaf class="absolute right-4 top-16 h-7 w-7 rotate-[50deg] text-gold/50" />
-          </div>
-          <p class="relative flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.18em] text-brand-deep">
-            <RibbonIcon class="h-5 w-5 shrink-0 text-brand" />
-            Breast Cancer Awareness Month
-          </p>
-          <h2 id="awareness-heading" class="relative mt-3 text-3xl sm:text-4xl">This October, we wear pink for you</h2>
-          <p class="mt-4 text-plum-soft">
-            October is a time to celebrate survivors, wrap our arms around women in treatment, and
-            remember those we’ve lost. It’s close to our hearts: Carol’s was founded by a survivor, and
-            for four decades we’ve walked alongside women at every step.
-          </p>
-
-          <div class="mt-7 rounded-2xl bg-blush/70 p-6 ring-1 ring-brand/15">
-            <h3 class="text-xl text-brand-deep">A thank-you gift from Jen</h3>
-            <p class="mt-2 text-plum-soft">
-              Every woman who comes in for an appointment during October goes home with a free gift —
-              a little something to say <em>we see you, and we’re cheering you on.</em>
-            </p>
-            <ul class="mt-4 flex flex-wrap gap-2" aria-label="Gifts include">
-              {awareness.giveaway.map((item) => (
-                <li class="inline-block rounded-full bg-ivory px-3.5 py-1 text-sm font-semibold text-brand-deep ring-1 ring-brand/20 first-letter:uppercase">
-                  {item}
-                </li>
-              ))}
-              <li class="inline-block rounded-full px-2 py-1 text-sm font-semibold text-plum-soft">&amp; more</li>
-            </ul>
+            <AutumnLeaf class="absolute right-16 top-6 h-9 w-9 -rotate-[24deg] text-harvest/60" />
+            <AutumnLeaf class="absolute right-6 top-14 h-7 w-7 rotate-[50deg] text-brand-soft" />
           </div>
 
-          <p class="mt-6 text-sm text-plum-soft">
-            And if you’ve been putting off a screening, let this be your gentle reminder — or pass it
-            along to a woman you love.
-          </p>
-          <div class="mt-7 flex flex-wrap gap-3">
-            <Button href="/book" size="lg">Book Your October Visit</Button>
+          <div class="relative grid gap-10 lg:grid-cols-[6fr_5fr] lg:gap-14">
+            <div>
+              <p class="flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.18em] text-brand-deep">
+                <AutumnLeaf class="h-5 w-5 shrink-0 -rotate-12 text-gold" />
+                Happy Thanksgiving
+              </p>
+              <h2 id="thanksgiving-heading" class="mt-3 text-3xl sm:text-4xl">
+                This season, we’re grateful for <span class="italic text-brand-deep">you.</span>
+              </h2>
+              <div class="mt-5 space-y-4 text-plum-soft">
+                <p>
+                  Thanksgiving is a time to gather close and give thanks for the people who make life
+                  sweeter. For us, that’s you — every survivor, every woman in the middle of treatment,
+                  and every daughter, sister, and friend who has walked through our door. Thank you for
+                  trusting us with something so personal.
+                </p>
+                <p>
+                  We’re thankful, too, for the legacy Carol began in 1985. More than forty years later,
+                  her heart is still in every fitting.
+                </p>
+              </div>
+              <p class="mt-6 font-display text-lg italic text-plum-soft">
+                With love and gratitude,
+                <span class="mt-0.5 block text-2xl not-italic text-brand-deep">Jen</span>
+              </p>
+              <div class="mt-8 flex flex-wrap gap-3">
+                <Button href="/book" size="lg">Book Before the Holidays</Button>
+                <Button href="/faq" variant="ghost" size="lg">Insurance Questions</Button>
+              </div>
+            </div>
+
+            <div class="space-y-4 lg:pt-24">
+              <div class="rounded-2xl bg-blush/70 p-6 ring-1 ring-brand/15">
+                <h3 class="text-xl text-brand-deep">Feel like yourself at the table</h3>
+                <p class="mt-2 text-plum-soft">
+                  Holiday gatherings mean family photos, favorite outfits, and long days on your feet. If
+                  your breast form or bras haven’t felt quite right lately, a fitting before the holidays
+                  can make all the difference — so you can relax and enjoy the people you love.
+                </p>
+              </div>
+              <div class="rounded-2xl bg-sage-soft/40 p-6 ring-1 ring-sage/25">
+                <h3 class="text-xl text-brand-deep">Before the year wraps up</h3>
+                <p class="mt-2 text-plum-soft">
+                  Many insurance plans start over on January 1. If you’ve already met your deductible, or
+                  you’re due for a new breast form or bras, now can be a great time to come in. We’ll check
+                  your benefits with you before anything is ordered.
+                </p>
+              </div>
+            </div>
           </div>
         </div>
-      </div>
-      <!-- pink pumpkins resting on the card's edge -->
-      <div aria-hidden="true" class="pointer-events-none absolute -bottom-5 right-8 flex items-end sm:right-12">
-        <PinkPumpkin shade="blush" class="-mr-2 w-10 sm:-mr-3 sm:w-14" />
-        <PinkPumpkin shade="rose" ribbon class="z-10 w-14 sm:w-24" />
-        <PinkPumpkin shade="berry" class="-ml-3 w-11 sm:-ml-4 sm:w-16" />
-      </div>
+        <!-- harvest pumpkins resting on the card's edge -->
+        <div aria-hidden="true" class="pointer-events-none absolute -bottom-5 right-8 flex items-end sm:right-12">
+          <Pumpkin shade="cream" class="-mr-2 w-10 sm:-mr-3 sm:w-14" />
+          <Pumpkin shade="harvest" class="z-10 w-14 sm:w-24" />
+          <Pumpkin shade="gold" class="-ml-3 w-11 sm:-ml-4 sm:w-16" />
+        </div>
       </div>
     </section>
   )}
