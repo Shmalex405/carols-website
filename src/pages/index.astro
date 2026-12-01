@@ -1,8 +1,10 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Button from '../components/Button.astro';
-import Pumpkin from '../components/Pumpkin.astro';
-import AutumnLeaf from '../components/AutumnLeaf.astro';
+import Ornament from '../components/Ornament.astro';
+import Snowflake from '../components/Snowflake.astro';
+import HollySprig from '../components/HollySprig.astro';
+import EvergreenTree from '../components/EvergreenTree.astro';
 import { people, contact } from '../config';
 import { categories } from '../data/products';
 import { withBase } from '../lib/base';
@@ -22,6 +24,27 @@ const pillars = [
     body: 'Breast forms and post-mastectomy bras are often covered by private insurance. We help you understand your benefits and handle the paperwork.',
   },
 ];
+
+// Christmas card: deterministic "random" snowflakes so every build looks the same.
+const rand = (i: number, n: number) => {
+  const x = Math.sin(i * 12.9898 + n * 78.233) * 43758.5453;
+  return x - Math.floor(x);
+};
+const flakes = Array.from({ length: 26 }, (_, i) => ({
+  left: (rand(i, 1) * 100).toFixed(1),
+  size: (2 + rand(i, 2) * 3).toFixed(1),
+  opacity: (0.3 + rand(i, 3) * 0.5).toFixed(2),
+  fall: (12 + rand(i, 4) * 10).toFixed(1),
+  delay: (-rand(i, 5) * 22).toFixed(1),
+  sway: (2.5 + rand(i, 6) * 2.5).toFixed(1),
+  y: (rand(i, 7) * 92).toFixed(1),
+}));
+
+const ornaments = [
+  { shade: 'gold', string: 34, size: 'w-8', sway: 4.4, delay: -1.2 },
+  { shade: 'berry', string: 62, size: 'w-11', sway: 5.2, delay: -3.1 },
+  { shade: 'sage', string: 22, size: 'w-7', sway: 3.8, delay: -0.4 },
+] as const;
 
 const steps = [
   {
@@ -93,74 +116,104 @@ const steps = [
     </div>
   </section>
 
-  <!-- ──────────── Thanksgiving (November) ──────────── -->
+  <!-- ──────────── Christmas (December) ──────────── -->
   {seasonalActive && (
-    <section data-seasonal aria-labelledby="thanksgiving-heading" class="mx-auto max-w-6xl px-6 pt-16">
-      <div class="relative">
-        <div class="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-ivory via-ivory to-blush/80 p-8 pb-16 shadow-sm ring-1 ring-blush-deep/50 sm:p-12 sm:pb-20">
-          <!-- a few falling leaves -->
-          <div aria-hidden="true" class="pointer-events-none absolute right-8 top-6 hidden h-24 w-32 sm:block">
-            <AutumnLeaf class="absolute right-0 top-0 h-12 w-12 rotate-[18deg] text-gold/70" />
-            <AutumnLeaf class="absolute right-16 top-6 h-9 w-9 -rotate-[24deg] text-harvest/60" />
-            <AutumnLeaf class="absolute right-6 top-14 h-7 w-7 rotate-[50deg] text-brand-soft" />
+    <section data-seasonal aria-labelledby="christmas-heading" class="mx-auto max-w-6xl px-6 pt-16">
+      <div class="relative overflow-hidden rounded-[2rem] bg-evergreen p-8 pb-20 shadow-xl shadow-evergreen/20 sm:p-12 sm:pb-24">
+        <!-- soft candlelight glows -->
+        <div aria-hidden="true" class="pointer-events-none absolute -left-24 -top-24 h-80 w-80 rounded-full bg-gold/15 blur-3xl"></div>
+        <div aria-hidden="true" class="pointer-events-none absolute -bottom-28 right-0 h-96 w-96 rounded-full bg-brand/20 blur-3xl"></div>
+
+        <!-- gentle snowfall (stays still for visitors who prefer reduced motion) -->
+        <div aria-hidden="true" class="pointer-events-none absolute inset-0">
+          {flakes.map((f) => (
+            <span
+              class="snow-column absolute top-0 h-full"
+              style={`left:${f.left}%;--fall:${f.fall}s;--delay:${f.delay}s;--sway:${f.sway}s;--y:${f.y}%`}
+            >
+              <span class="block rounded-full bg-ivory" style={`width:${f.size}px;height:${f.size}px;opacity:${f.opacity}`}></span>
+            </span>
+          ))}
+        </div>
+
+        <!-- ornaments hanging from the card's top edge -->
+        <div aria-hidden="true" class="pointer-events-none absolute right-8 top-0 hidden items-start gap-3 sm:flex lg:right-14">
+          {ornaments.map((o) => (
+            <div class="ornament-sway flex flex-col items-center" style={`--sway:${o.sway}s;--delay:${o.delay}s`}>
+              <span class="block w-px bg-gold-light/60" style={`height:${o.string}px`}></span>
+              <Ornament shade={o.shade} class={`${o.size} -mt-0.5`} />
+            </div>
+          ))}
+        </div>
+
+        <div class="relative grid gap-10 lg:grid-cols-[6fr_5fr] lg:gap-14">
+          <div>
+            <p class="flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.18em] text-gold-light">
+              <Snowflake class="h-5 w-5 shrink-0" />
+              Merry Christmas
+            </p>
+            <h2 id="christmas-heading" class="mt-3 text-3xl text-ivory sm:text-4xl">
+              Wishing you comfort <span class="italic text-brand-soft">&amp; joy.</span>
+            </h2>
+            <div class="mt-5 space-y-4 text-blush/90">
+              <p>
+                Christmas has a way of bringing us home — to family, to old traditions, and to the
+                people who carry us through the year. Whether this season finds you celebrating, in
+                the middle of treatment, or missing someone you love, we hope it brings you moments of
+                peace and a little extra warmth.
+              </p>
+              <p>
+                This time of year, we think of Carol often. The care she began in 1985 is still the
+                heart of every fitting, and we’re honored to keep sharing it with you.
+              </p>
+            </div>
+            <p class="mt-6 font-display text-lg italic text-blush/80">
+              With love this Christmas,
+              <span class="mt-0.5 block text-2xl not-italic text-gold-light">Jen</span>
+            </p>
+            <div class="mt-8 flex flex-wrap gap-3">
+              <Button href="/book" size="lg">Book Before the New Year</Button>
+              <Button href="/faq" variant="ghost" size="lg" class="!text-ivory !ring-ivory/50 hover:!bg-ivory/10">Insurance Questions</Button>
+            </div>
           </div>
 
-          <div class="relative grid gap-10 lg:grid-cols-[6fr_5fr] lg:gap-14">
-            <div>
-              <p class="flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.18em] text-brand-deep">
-                <AutumnLeaf class="h-5 w-5 shrink-0 -rotate-12 text-gold" />
-                Happy Thanksgiving
+          <div class="space-y-4 lg:pt-28">
+            <div class="rounded-2xl bg-ivory/[0.07] p-6 ring-1 ring-ivory/15 backdrop-blur-[2px]">
+              <h3 class="flex items-center gap-2 text-xl text-ivory">
+                <HollySprig class="h-6 w-6 shrink-0" />
+                Feel like yourself this season
+              </h3>
+              <p class="mt-2 text-blush/85">
+                Christmas parties, family photos, a favorite dress, and long days on your feet. If your
+                breast form or bras haven’t felt quite right lately, a fitting before the festivities
+                can help you feel comfortable and confident — so you can focus on the people you love.
               </p>
-              <h2 id="thanksgiving-heading" class="mt-3 text-3xl sm:text-4xl">
-                This season, we’re grateful for <span class="italic text-brand-deep">you.</span>
-              </h2>
-              <div class="mt-5 space-y-4 text-plum-soft">
-                <p>
-                  Thanksgiving is a time to gather close and give thanks for the people who make life
-                  sweeter. For us, that’s you — every survivor, every woman in the middle of treatment,
-                  and every daughter, sister, and friend who has walked through our door. Thank you for
-                  trusting us with something so personal.
-                </p>
-                <p>
-                  We’re thankful, too, for the legacy Carol began in 1985. More than forty years later,
-                  her heart is still in every fitting.
-                </p>
-              </div>
-              <p class="mt-6 font-display text-lg italic text-plum-soft">
-                With love and gratitude,
-                <span class="mt-0.5 block text-2xl not-italic text-brand-deep">Jen</span>
-              </p>
-              <div class="mt-8 flex flex-wrap gap-3">
-                <Button href="/book" size="lg">Book Before the Holidays</Button>
-                <Button href="/faq" variant="ghost" size="lg">Insurance Questions</Button>
-              </div>
             </div>
-
-            <div class="space-y-4 lg:pt-24">
-              <div class="rounded-2xl bg-blush/70 p-6 ring-1 ring-brand/15">
-                <h3 class="text-xl text-brand-deep">Feel like yourself at the table</h3>
-                <p class="mt-2 text-plum-soft">
-                  Holiday gatherings mean family photos, favorite outfits, and long days on your feet. If
-                  your breast form or bras haven’t felt quite right lately, a fitting before the holidays
-                  can make all the difference — so you can relax and enjoy the people you love.
-                </p>
-              </div>
-              <div class="rounded-2xl bg-sage-soft/40 p-6 ring-1 ring-sage/25">
-                <h3 class="text-xl text-brand-deep">Before the year wraps up</h3>
-                <p class="mt-2 text-plum-soft">
-                  Many insurance plans start over on January 1. If you’ve already met your deductible, or
-                  you’re due for a new breast form or bras, now can be a great time to come in. We’ll check
-                  your benefits with you before anything is ordered.
-                </p>
-              </div>
+            <div class="rounded-2xl bg-ivory/[0.07] p-6 ring-1 ring-ivory/15 backdrop-blur-[2px]">
+              <h3 class="flex items-center gap-2 text-xl text-ivory">
+                <Snowflake class="h-5 w-5 shrink-0 text-gold-light" />
+                Make the most of this year’s benefits
+              </h3>
+              <p class="mt-2 text-blush/85">
+                Many insurance plans start over on January 1. If you’ve already met your deductible, or
+                you’re due for a new breast form or bras, December can be a great time to come in.
+                We’ll check your coverage with you before anything is ordered.
+              </p>
             </div>
           </div>
         </div>
-        <!-- harvest pumpkins resting on the card's edge -->
-        <div aria-hidden="true" class="pointer-events-none absolute -bottom-5 right-8 flex items-end sm:right-12">
-          <Pumpkin shade="cream" class="-mr-2 w-10 sm:-mr-3 sm:w-14" />
-          <Pumpkin shade="harvest" class="z-10 w-14 sm:w-24" />
-          <Pumpkin shade="gold" class="-ml-3 w-11 sm:-ml-4 sm:w-16" />
+
+        <!-- a snowy hill with a few evergreens along the bottom -->
+        <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 bottom-0">
+          <div class="absolute bottom-2 right-8 flex items-end sm:bottom-3 sm:right-14">
+            <EvergreenTree shade="frost" class="-mr-1 w-7 sm:w-10" />
+            <EvergreenTree shade="sage" star lights class="relative z-[1] w-10 sm:w-13" />
+            <EvergreenTree shade="frost" class="-ml-1 w-8 sm:w-11" />
+          </div>
+          <svg class="relative z-[2] block h-12 w-full sm:h-16" viewBox="0 0 1200 40" preserveAspectRatio="none">
+            <path d="M0 18C160 4 300 26 470 14S780 0 940 12 1120 26 1200 10V40H0Z" fill="#fbf6f1" opacity=".16" />
+            <path d="M0 26C180 14 340 30 540 22S880 10 1060 22 1170 27 1200 24V40H0Z" fill="#fbf6f1" opacity=".94" />
+          </svg>
         </div>
       </div>
     </section>

@@ -32,11 +32,11 @@ Phone, fax, email, address, hours, social links, and the two integration slots:
 
 - **`booking.url`** — Jen's Microsoft Bookings page URL.
 - **`forms.web3formsAccessKey`** — the key that lets the inquiry form email Jen.
-- **`seasonal`** — the current seasonal content, Thanksgiving (banner on every page, homepage
-  gratitude feature, a holiday/insurance note on the Book page, a leaf by the logo, pumpkins on
-  the footer). It all hides itself automatically on `endsOn`, no redeploy needed. Set
-  `enabled: false` to turn it off early. Seasonal content does not include giveaways or free
-  items.
+- **`seasonal`** — the current seasonal content, Christmas (evergreen banner on every page,
+  homepage holiday card with gentle snowfall and hanging ornaments, a year-end insurance note on
+  the Book page, holly by the logo, evergreen trees on the footer). It all hides itself
+  automatically on `endsOn` (Jan 1), no redeploy needed. Set `enabled: false` to turn it off
+  early. Seasonal content does not include giveaways or free items.
 
 Change a value here and the whole site updates.
 

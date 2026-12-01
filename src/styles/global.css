@@ -34,8 +34,10 @@
   /* Warm gold highlight */
   --color-gold: #c7a568;
 
-  /* Muted terracotta — seasonal (Thanksgiving) decorations only */
-  --color-harvest: #c27a4f;
+  /* Christmas season — seasonal decorations only */
+  --color-evergreen: #2f4a3b; /* deep pine: banner + homepage holiday card */
+  --color-berry: #a8434f; /* muted cranberry: holly berries, ornaments */
+  --color-gold-light: #e3c98f; /* gold that stays readable on evergreen */
 
   /* Radii */
   --radius-xl: 1.25rem;
@@ -109,6 +111,41 @@
 /* Seasonal content (data-seasonal) hides itself once its end date passes — see BaseLayout. */
 html[data-seasonal-over] [data-seasonal] {
   display: none !important;
+}
+
+/* Gentle snowfall + swaying ornaments on the homepage holiday card. */
+@keyframes snow-fall {
+  from { transform: translate3d(0, -3%, 0); }
+  to { transform: translate3d(0, 100%, 0); }
+}
+@keyframes snow-sway {
+  from { transform: translateX(-6px); }
+  to { transform: translateX(6px); }
+}
+@keyframes ornament-sway {
+  from { transform: rotate(-3deg); }
+  to { transform: rotate(3deg); }
+}
+.snow-column {
+  animation: snow-fall var(--fall, 14s) linear var(--delay, 0s) infinite;
+}
+.snow-column > span {
+  animation: snow-sway var(--sway, 3s) ease-in-out var(--delay, 0s) infinite alternate;
+}
+.ornament-sway {
+  transform-origin: top center;
+  animation: ornament-sway var(--sway, 4s) ease-in-out var(--delay, 0s) infinite alternate;
+}
+/* Reduced motion: flakes and ornaments stay put instead of animating. */
+@media (prefers-reduced-motion: reduce) {
+  .snow-column,
+  .snow-column > span,
+  .ornament-sway {
+    animation: none !important;
+  }
+  .snow-column {
+    transform: translate3d(0, var(--y, 50%), 0);
+  }
 }
 
 /* Utility: constrain readable prose measure */

@@ -1,0 +1,14 @@
+---
+/** Six-armed snowflake for the Christmas season. Inherits the surrounding text color. */
+interface Props {
+  class?: string;
+}
+const { class: cls = 'h-6 w-6' } = Astro.props;
+const arms = [0, 60, 120, 180, 240, 300];
+---
+
+<svg class={cls} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  {arms.map((deg) => (
+    <path transform={`rotate(${deg} 12 12)`} d="M12 12V2.5M12 6.8 9.6 4.6M12 6.8l2.4-2.2" />
+  ))}
+</svg>

@@ -1,0 +1,33 @@
+---
+/** Decorative Christmas ornament (bauble) in muted tones that sit well beside the rose palette. */
+interface Props {
+  shade?: 'berry' | 'gold' | 'sage' | 'rose';
+  class?: string;
+}
+const { shade = 'berry', class: cls = 'w-10' } = Astro.props;
+
+const shades = {
+  berry: { base: '#a8434f', light: '#c25e69', band: '#e3c98f' },
+  gold: { base: '#b8924f', light: '#d1af6e', band: '#fbf6f1' },
+  sage: { base: '#5e7c6a', light: '#7f9a86', band: '#e3c98f' },
+  rose: { base: '#b06b78', light: '#cf8f9b', band: '#fbf6f1' },
+};
+const c = shades[shade];
+---
+
+<svg class={cls} viewBox="0 0 32 40" aria-hidden="true">
+  <!-- hanging loop + cap -->
+  <circle cx="16" cy="3.2" r="2.2" fill="none" stroke="#b8924f" stroke-width="1.2" />
+  <rect x="12.5" y="5.2" width="7" height="5" rx="1.2" fill="#c7a568" stroke="#a88545" stroke-width=".6" />
+  <path d="M14.2 5.6v4.2M16 5.6v4.2M17.8 5.6v4.2" stroke="#a88545" stroke-width=".5" />
+  <!-- ball -->
+  <circle cx="16" cy="24.5" r="14" fill={c.base} />
+  <circle cx="13.8" cy="21.8" r="10.5" fill={c.light} opacity=".55" />
+  <!-- decorative band -->
+  <path d="M2.6 24.5c2.3-2.4 4.5-2.4 6.7 0s4.5 2.4 6.7 0 4.5-2.4 6.7 0 4.5 2.4 6.7 0" fill="none" stroke={c.band} stroke-width="1.5" stroke-linecap="round" opacity=".9" />
+  <circle cx="9.3" cy="29.6" r="1" fill={c.band} opacity=".85" />
+  <circle cx="16" cy="31.2" r="1" fill={c.band} opacity=".85" />
+  <circle cx="22.7" cy="29.6" r="1" fill={c.band} opacity=".85" />
+  <!-- shine -->
+  <ellipse cx="10.4" cy="17.4" rx="2" ry="3.6" fill="#fff" opacity=".4" transform="rotate(35 10.4 17.4)" />
+</svg>

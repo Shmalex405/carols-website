@@ -1,21 +1,21 @@
 ---
-/** Site-wide Thanksgiving banner. Rendered by BaseLayout while the seasonal content is active. */
-import AutumnLeaf from './AutumnLeaf.astro';
+/** Site-wide Christmas banner. Rendered by BaseLayout while the seasonal content is active. */
+import Snowflake from './Snowflake.astro';
 import { withBase } from '../lib/base';
 ---
 
-<aside data-seasonal aria-label="Happy Thanksgiving" class="bg-plum text-ivory">
+<aside data-seasonal aria-label="Merry Christmas" class="bg-evergreen text-ivory">
   <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-3 gap-y-1 px-6 py-2.5 text-center text-[0.8rem] sm:text-sm">
-    <AutumnLeaf class="h-5 w-5 shrink-0 -rotate-12 text-gold" />
+    <Snowflake class="h-5 w-5 shrink-0 text-gold-light" />
     <p>
-      <strong class="font-semibold">Happy Thanksgiving from Carol’s.</strong>{' '}
-      <span class="text-blush">We’re so grateful for every woman who trusts us with her care.</span>
+      <strong class="font-semibold">Merry Christmas from Carol’s.</strong>{' '}
+      <span class="text-blush">Wishing you comfort and joy this holiday season.</span>
     </p>
     <a
       href={withBase('/book')}
-      class="whitespace-nowrap font-semibold text-ivory underline decoration-gold/70 underline-offset-4 hover:decoration-ivory"
+      class="whitespace-nowrap font-semibold text-ivory underline decoration-gold-light/70 underline-offset-4 hover:decoration-ivory"
     >
-      Book before the holidays →
+      Book before the new year →
     </a>
   </div>
 </aside>

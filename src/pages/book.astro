@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Button from '../components/Button.astro';
-import Pumpkin from '../components/Pumpkin.astro';
+import Ornament from '../components/Ornament.astro';
 import { booking, contact } from '../config';
 import { seasonalActive } from '../lib/seasonal';
 
@@ -32,16 +32,16 @@ const bring = [
     </div>
   </section>
 
-  <!-- Thanksgiving / end-of-year note -->
+  <!-- Christmas / end-of-year note -->
   {seasonalActive && (
     <section data-seasonal class="mx-auto max-w-4xl px-6 pt-6">
-      <div class="flex items-start gap-4 rounded-2xl border border-gold/40 bg-ivory p-5 shadow-sm sm:items-center sm:p-6">
-        <Pumpkin shade="harvest" class="w-14 shrink-0" />
+      <div class="flex items-start gap-4 rounded-2xl border border-berry/25 bg-ivory p-5 shadow-sm sm:items-center sm:p-6">
+        <Ornament shade="berry" class="w-11 shrink-0" />
         <p class="text-plum-soft">
-          <strong class="font-semibold text-plum">Getting ready for the holidays?</strong>{' '}
+          <strong class="font-semibold text-plum">Wrapping up the year?</strong>{' '}
           Many insurance plans start over on January 1, so if you’re due for a new breast form or
-          bras, a visit before the year wraps up can help you make the most of this year’s benefits.
-          We’ll check your coverage with you.
+          bras, a visit in December can help you make the most of this year’s benefits before they
+          reset. We’ll check your coverage with you.
         </p>
       </div>
     </section>

@@ -1,22 +1,22 @@
 ---
 import { site, contact, social, nav, people } from '../config';
 import { withBase } from '../lib/base';
-import Pumpkin from './Pumpkin.astro';
-import AutumnLeaf from './AutumnLeaf.astro';
+import EvergreenTree from './EvergreenTree.astro';
+import Snowflake from './Snowflake.astro';
 import { seasonalActive } from '../lib/seasonal';
 const year = 2026;
 ---
 
 <footer class="relative mt-24 bg-plum text-blush">
-  <!-- Thanksgiving harvest sitting on the footer's top edge -->
+  <!-- A little evergreen grove sitting on the footer's top edge -->
   {seasonalActive && (
     <div data-seasonal aria-hidden="true" class="pointer-events-none absolute inset-x-0 bottom-full">
       <div class="mx-auto flex max-w-6xl items-end justify-end px-6">
-        <AutumnLeaf class="mb-0.5 mr-2 h-7 w-7 -rotate-[70deg] text-gold/80" />
-        <Pumpkin shade="cream" class="-mr-2 w-10" />
-        <Pumpkin shade="harvest" class="z-10 w-16" />
-        <Pumpkin shade="gold" class="-ml-3 w-12" />
-        <AutumnLeaf class="mb-0.5 ml-1 h-6 w-6 rotate-[60deg] text-harvest/80" />
+        <Snowflake class="mb-10 mr-3 h-5 w-5 text-sage/70" />
+        <EvergreenTree shade="frost" class="-mr-1.5 w-9" />
+        <EvergreenTree shade="pine" star lights class="z-10 w-14" />
+        <EvergreenTree shade="sage" class="-ml-2 w-11" />
+        <Snowflake class="mb-12 ml-2 h-4 w-4 text-brand-soft" />
       </div>
     </div>
   )}

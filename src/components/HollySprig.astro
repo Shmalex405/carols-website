@@ -1,0 +1,26 @@
+---
+/** Decorative holly sprig (two leaves + berries) for the Christmas season. Fixed colors, not currentColor. */
+interface Props {
+  class?: string;
+}
+const { class: cls = 'h-6 w-6' } = Astro.props;
+
+// One spiky holly leaf laid along the x-axis from (0,0) to (12.5,0); rotated into place below.
+const leaf =
+  'M0 0Q2 -1.2 3 -3.2Q5 -2.2 6.5 -4Q8.3 -2.4 10 -3Q11 -1.2 12.5 0Q11 1.2 10 3Q8.3 2.4 6.5 4Q5 2.2 3 3.2Q2 1.2 0 0Z';
+---
+
+<svg class={cls} viewBox="0 0 24 22" aria-hidden="true">
+  <g transform="translate(12 14) rotate(-150)">
+    <path d={leaf} fill="#3f6250" stroke="#2f4a3b" stroke-width=".6" stroke-linejoin="round" />
+    <path d="M1 0H11" stroke="#9fb8a6" stroke-width=".55" stroke-linecap="round" />
+  </g>
+  <g transform="translate(12 14) rotate(-30)">
+    <path d={leaf} fill="#2f4a3b" stroke="#24392d" stroke-width=".6" stroke-linejoin="round" />
+    <path d="M1 0H11" stroke="#7f9a86" stroke-width=".55" stroke-linecap="round" />
+  </g>
+  <circle cx="9.9" cy="15.4" r="2.3" fill="#a8434f" />
+  <circle cx="14.1" cy="15.4" r="2.3" fill="#93374a" />
+  <circle cx="12" cy="12.9" r="2.3" fill="#b9505c" />
+  <circle cx="11.3" cy="12.2" r=".6" fill="#fff" opacity=".6" />
+</svg>

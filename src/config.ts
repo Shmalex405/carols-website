@@ -65,16 +65,16 @@ export const booking = {
 } as const;
 
 /**
- * SEASONAL CONTENT — currently THANKSGIVING: a banner on every page, a homepage
- * feature, a note on the Book page, and harvest touches (a leaf by the logo,
- * pumpkins on the footer).
+ * SEASONAL CONTENT — currently CHRISTMAS: an evergreen banner on every page, a
+ * homepage holiday card (gentle snowfall, hanging ornaments), a year-end
+ * insurance note on the Book page, holly by the logo, and trees on the footer.
  * It hides itself automatically once `endsOn` arrives — no redeploy needed.
  * Set `enabled: false` to switch it off early.
  */
 export const seasonal = {
   enabled: true,
-  // First day the Thanksgiving content should NOT show (midnight, visitor's time).
-  endsOn: '2026-12-01',
+  // First day the Christmas content should NOT show (midnight, visitor's time).
+  endsOn: '2027-01-01',
 } as const;
 
 /**
